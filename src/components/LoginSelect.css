@@ -1,0 +1,77 @@
+.login-select-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-select-card {
+  background-color: #fff;
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 500px;
+}
+
+.login-select-card h1 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+}
+
+.login-select-card p {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 1.2rem;
+}
+
+.login-options {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.login-option {
+  background-color: #f8f9fa;
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  padding: 30px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 180px;
+}
+
+.login-option:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.login-option.farmer:hover {
+  border-color: #4caf50;
+  background-color: #e8f5e8;
+}
+
+.login-option.consumer:hover {
+  border-color: #2196f3;
+  background-color: #e3f2fd;
+}
+
+.login-option .icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.login-option h3 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.login-option p {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+}

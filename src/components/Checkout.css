@@ -1,0 +1,161 @@
+.checkout-container {
+  padding: 30px;
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 120px);
+}
+
+.checkout-container h2 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.order-summary {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.order-summary h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.items-list {
+  margin-bottom: 20px;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.item-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.item-details {
+  color: #666;
+  text-align: center;
+}
+
+.item-total {
+  font-weight: bold;
+  color: #333;
+  text-align: right;
+}
+
+.total-section {
+  border-top: 2px solid #333;
+  padding-top: 15px;
+}
+
+.total-section h3 {
+  color: #d32f2f;
+  font-size: 1.3rem;
+  text-align: right;
+}
+
+.address-form {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.address-form h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.address-form input,
+.address-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.address-form input:focus,
+.address-form textarea:focus {
+  border-color: #4caf50;
+  outline: none;
+}
+
+.address-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.checkout-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.back-btn,
+.place-order-btn {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+.place-order-btn {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.place-order-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .checkout-item {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .checkout-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+}

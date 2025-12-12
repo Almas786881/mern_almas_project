@@ -1,0 +1,78 @@
+.transactions-container {
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 120px);
+}
+
+.transactions-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 40px;
+  font-weight: bold;
+}
+
+.transactions-table {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  background-color: #333;
+  color: #ffa500;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.header-cell {
+  padding: 15px;
+  text-align: center;
+  border-right: 1px solid #555;
+}
+
+.header-cell:last-child {
+  border-right: none;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+  border-bottom: 1px solid #eee;
+}
+
+.table-row:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.table-row:hover {
+  background-color: #e8f5e8;
+}
+
+.table-cell {
+  padding: 15px;
+  text-align: center;
+  color: #333;
+  border-right: 1px solid #eee;
+}
+
+.table-cell:last-child {
+  border-right: none;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .transactions-table {
+    font-size: 0.8rem;
+  }
+  
+  .header-cell,
+  .table-cell {
+    padding: 10px 5px;
+  }
+}
