@@ -88,7 +88,7 @@ function Cart({ setCurrentPage, cartItems, setCartItems }) {
           <button className="empty-cart-btn" onClick={emptyCart}>
             Empty Cart 🛒
           </button>
-          <button className="continue-shopping-btn" onClick={() => setCurrentPage && setCurrentPage('home')}>
+          <button className="continue-shopping-btn" onClick={() => setCurrentPage && setCurrentPage('shop')}>
             Continue Shopping 🛍️
           </button>
         </div>

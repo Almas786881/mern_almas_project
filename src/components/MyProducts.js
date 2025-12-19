@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './MyProducts.css';
+import apiService from '../services/api';
 
 function MyProducts() {
   const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const data = await apiService.getProducts();
+        setProducts(data);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      }
+    };
+    fetchProducts();
+  }, []);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newProduct, setNewProduct] = useState({ 
     title: '', 
@@ -17,29 +30,37 @@ function MyProducts() {
     delivery: 'Yes' 
   });
 
-  const handleAddProduct = () => {
+  const handleAddProduct = async () => {
     if (newProduct.title && newProduct.mrp && newProduct.image) {
-      const product = {
-        id: Date.now(),
-        name: newProduct.title,
-        price: newProduct.mrp,
-        image: newProduct.image,
-        ...newProduct
-      };
-      setProducts([...products, product]);
-      setNewProduct({ title: '', stock: '', category: '', type: '', expiry: '', image: null, mrp: '', description: '', keywords: '', delivery: 'Yes' });
-      setShowAddForm(false);
+      try {
+        const productData = {
+          title: newProduct.title,
+          price: newProduct.mrp,
+          stock: newProduct.stock,
+          category: newProduct.category,
+          type: newProduct.type,
+          expiry: newProduct.expiry,
+          description: newProduct.description,
+          keywords: newProduct.keywords,
+          delivery: newProduct.delivery,
+          image: newProduct.image
+        };
+        
+        const product = await apiService.addProduct(productData);
+        setProducts([...products, product]);
+        setNewProduct({ title: '', stock: '', category: '', type: '', expiry: '', image: null, mrp: '', description: '', keywords: '', delivery: 'Yes' });
+        setShowAddForm(false);
+        alert('Product added successfully!');
+      } catch (error) {
+        alert('Error adding product: ' + error.message);
+      }
     }
   };
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setNewProduct({ ...newProduct, image: event.target.result });
-      };
-      reader.readAsDataURL(file);
+      setNewProduct({ ...newProduct, image: file });
     }
   };
 

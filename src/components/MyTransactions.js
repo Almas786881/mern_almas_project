@@ -1,36 +1,21 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './MyTransactions.css';
+import apiService from '../services/api';
 
 function MyTransactions() {
-  const transactions = [
-    {
-      id: 1,
-      productName: 'Arpit Grapes',
-      name: 'Almas',
-      phoneNumber: '1234567890',
-      deliveryAddress: 'Raj Uday 234',
-      quantity: 1,
-      amount: 56
-    },
-    {
-      id: 2,
-      productName: 'Ansh Custard Apple',
-      name: 'Almas',
-      phoneNumber: '1234567890',
-      deliveryAddress: 'Raj Uday 234',
-      quantity: 1,
-      amount: 45
-    },
-    {
-      id: 3,
-      productName: 'Abhi Strawberry',
-      name: 'Almas',
-      phoneNumber: '1234567890',
-      deliveryAddress: 'I am Hungry',
-      quantity: 1,
-      amount: 25
-    }
-  ];
+  const [transactions, setTransactions] = useState([]);
+
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      try {
+        const orders = await apiService.getFarmerTransactions();
+        setTransactions(orders);
+      } catch (error) {
+        console.error('Error fetching transactions:', error);
+      }
+    };
+    fetchTransactions();
+  }, []);
 
   return (
     <div className="transactions-container">
@@ -47,13 +32,17 @@ function MyTransactions() {
         </div>
         
         {transactions.map(transaction => (
-          <div key={transaction.id} className="table-row">
-            <div className="table-cell">{transaction.productName}</div>
-            <div className="table-cell">{transaction.name}</div>
-            <div className="table-cell">{transaction.phoneNumber}</div>
-            <div className="table-cell">{transaction.deliveryAddress}</div>
-            <div className="table-cell">{transaction.quantity}</div>
-            <div className="table-cell">{transaction.amount}</div>
+          <div key={transaction._id} className="table-row">
+            <div className="table-cell">
+              {transaction.items?.map(item => item.name).join(', ') || 'N/A'}
+            </div>
+            <div className="table-cell">{transaction.customerName || 'N/A'}</div>
+            <div className="table-cell">{transaction.customerPhone || 'N/A'}</div>
+            <div className="table-cell">{transaction.deliveryAddress || 'N/A'}</div>
+            <div className="table-cell">
+              {transaction.items?.reduce((total, item) => total + item.quantity, 0) || 0}
+            </div>
+            <div className="table-cell">₹{transaction.totalAmount || 0}</div>
           </div>
         ))}
       </div>

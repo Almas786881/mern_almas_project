@@ -6,7 +6,8 @@ const FarmerDashboard = () => {
     name: '',
     price: '',
     description: '',
-    image: null
+    image: null,
+    imageFile: null
   })
 
   const handleInputChange = (e) => {
@@ -23,37 +24,60 @@ const FarmerDashboard = () => {
       reader.onload = (e) => {
         setNewProduct({
           ...newProduct,
-          image: e.target.result
+          image: e.target.result,
+          imageFile: file
         })
       }
       reader.readAsDataURL(file)
     }
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (newProduct.name && newProduct.price && newProduct.image) {
-      const product = {
-        id: Date.now(),
-        ...newProduct,
-        farmer: localStorage.getItem('userEmail')
+      const formData = new FormData()
+      formData.append('name', newProduct.name)
+      formData.append('price', newProduct.price)
+      formData.append('description', newProduct.description)
+      formData.append('farmer', localStorage.getItem('userEmail') || 'Anonymous')
+      
+      if (newProduct.imageFile) {
+        formData.append('image', newProduct.imageFile)
       }
-      const existingProducts = JSON.parse(localStorage.getItem('products') || '[]')
-      const updatedProducts = [...existingProducts, product]
-      localStorage.setItem('products', JSON.stringify(updatedProducts))
-      setProducts(updatedProducts.filter(p => p.farmer === localStorage.getItem('userEmail')))
-      setNewProduct({ name: '', price: '', description: '', image: null })
       
-      // Trigger custom event to notify other components
-      window.dispatchEvent(new CustomEvent('productsUpdated'))
-      
-      alert('Product uploaded successfully!')
+      try {
+        const response = await fetch('http://localhost:5000/api/products', {
+          method: 'POST',
+          body: formData
+        })
+        
+        if (response.ok) {
+          const result = await response.json()
+          setProducts(prev => [...prev, result.product])
+          setNewProduct({ name: '', price: '', description: '', image: null, imageFile: null })
+          alert('Product uploaded successfully!')
+        }
+      } catch (error) {
+        alert('Error uploading product')
+      }
     }
   }
 
   React.useEffect(() => {
-    const allProducts = JSON.parse(localStorage.getItem('products') || '[]')
-    setProducts(allProducts.filter(p => p.farmer === localStorage.getItem('userEmail')))
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/products')
+        if (response.ok) {
+          const allProducts = await response.json()
+          const userEmail = localStorage.getItem('userEmail')
+          setProducts(allProducts.filter(p => p.farmer === userEmail))
+        }
+      } catch (error) {
+        console.error('Error fetching products:', error)
+      }
+    }
+    
+    fetchProducts()
   }, [])
 
   return (

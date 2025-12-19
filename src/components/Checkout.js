@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import './Checkout.css';
+import apiService from '../services/api';
 
-function Checkout({ setCurrentPage }) {
-  const [cartItems] = useState([
-    { id: 1, name: 'Ramlal Potato', unitPrice: 12, quantity: 2 }
-  ]);
+function Checkout({ setCurrentPage, cartItems, setCartItems }) {
+  const [loading, setLoading] = useState(false);
   
   const [address, setAddress] = useState({
     name: '',
@@ -16,11 +15,36 @@ function Checkout({ setCurrentPage }) {
 
   const getGrandTotal = () => cartItems.reduce((total, item) => total + (item.unitPrice * item.quantity), 0);
 
-  const handlePlaceOrder = () => {
-    if (address.name && address.phone && address.address) {
-      setCurrentPage('success');
-    } else {
+  const handlePlaceOrder = async () => {
+    if (!address.name || !address.phone || !address.address) {
       alert('Please fill all required fields');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const orderData = {
+        items: cartItems.map(item => ({
+          productId: item.id,
+          name: item.name,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice
+        })),
+        totalAmount: getGrandTotal(),
+        customerEmail: 'customer@example.com', // You can get this from login state
+        customerName: address.name,
+        customerPhone: address.phone,
+        deliveryAddress: `${address.address}, ${address.city} - ${address.pincode}`,
+        paymentMethod: 'cod'
+      };
+
+      await apiService.createOrder(orderData);
+      setCartItems([]);
+      setCurrentPage('success');
+    } catch (error) {
+      alert('Order failed: ' + error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -83,8 +107,8 @@ function Checkout({ setCurrentPage }) {
         <button className="back-btn" onClick={() => setCurrentPage('home')}>
           Back to Home
         </button>
-        <button className="place-order-btn" onClick={handlePlaceOrder}>
-          Place Order
+        <button className="place-order-btn" onClick={handlePlaceOrder} disabled={loading}>
+          {loading ? 'Placing Order...' : 'Place Order'}
         </button>
       </div>
     </div>

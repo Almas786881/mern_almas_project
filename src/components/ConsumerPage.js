@@ -5,30 +5,19 @@ function ConsumerPage() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    const loadProducts = () => {
-      const storedProducts = JSON.parse(localStorage.getItem('products') || '[]');
-      const defaultFruits = [
-        { id: 1, name: 'Apples', image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"%3E%3Crect fill="%23ff6b6b" width="300" height="200"/%3E%3Ccircle cx="150" cy="100" r="60" fill="%23ff4757"/%3E%3C/svg%3E' },
-        { id: 2, name: 'Bananas', image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"%3E%3Crect fill="%23ffd700" width="300" height="200"/%3E%3Cellipse cx="150" cy="100" rx="80" ry="30" fill="%23ffdd59"/%3E%3C/svg%3E' },
-        { id: 3, name: 'Custard Apple', image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"%3E%3Crect fill="%23a8e6cf" width="300" height="200"/%3E%3Ccircle cx="150" cy="100" r="50" fill="%2388d8a3"/%3E%3C/svg%3E' },
-        { id: 4, name: 'Strawberries', image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"%3E%3Crect fill="%23ff6b9d" width="300" height="200"/%3E%3Ccircle cx="150" cy="100" r="45" fill="%23ff4757"/%3E%3C/svg%3E' }
-      ];
-      setProducts([...defaultFruits, ...storedProducts]);
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch('http://localhost:5001/api/products');
+        if (response.ok) {
+          const data = await response.json();
+          setProducts(data);
+        }
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      }
     };
 
-    loadProducts();
-    
-    const handleStorageChange = () => {
-      loadProducts();
-    };
-    
-    window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('productsUpdated', handleStorageChange);
-    
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('productsUpdated', handleStorageChange);
-    };
+    fetchProducts();
   }, []);
 
   return (
@@ -56,7 +45,7 @@ function ConsumerPage() {
               <img src={product.image} alt={product.name} />
               <h3>{product.name}</h3>
               {product.price && <p>₹{product.price}/kg</p>}
-              {product.farmer && <p>By: {product.farmer}</p>}
+              <p>By: {product.farmer || 'Unknown Farmer'}</p>
             </div>
           ))}
         </div>

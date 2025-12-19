@@ -1,7 +1,7 @@
 import React from 'react';
 import './Header.css';
 
-function Header({ currentPage, setCurrentPage, userType }) {
+function Header({ currentPage, setCurrentPage, userType, user, onLogout }) {
   return (
     <>
       <header className="top-header">
@@ -13,8 +13,8 @@ function Header({ currentPage, setCurrentPage, userType }) {
             </div>
             <div className="user-section">
               <span className="settings">Settings ▼</span>
-              <span className="user-name">Hello, Almas</span>
-              <button className="logout-btn" onClick={() => window.location.reload()}>Logout</button>
+              <span className="user-name">Hello, {user?.name || 'User'}</span>
+              <button className="logout-btn" onClick={onLogout}>Logout</button>
             </div>
           </div>
         </div>

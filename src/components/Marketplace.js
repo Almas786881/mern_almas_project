@@ -5,68 +5,19 @@ function Marketplace({ cartItems, setCartItems }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    const loadProducts = () => {
-      const storedProducts = JSON.parse(localStorage.getItem('products') || '[]');
-      const defaultProducts = [
-        {
-          id: 1,
-          name: 'Ramlal Potato',
-          price: 12,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300&h=200&fit=crop'
-        },
-        {
-          id: 2,
-          name: 'Ramlal Tomato',
-          price: 5,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1546470427-e5d491d9b756?w=300&h=200&fit=crop'
-        },
-        {
-          id: 3,
-          name: 'Ansh Carrot',
-          price: 56,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=300&h=200&fit=crop'
-        },
-        {
-          id: 4,
-          name: 'Sweet Corn',
-          price: 25,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&h=200&fit=crop'
-        },
-        {
-          id: 5,
-          name: 'Fresh Grapes',
-          price: 80,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=300&h=200&fit=crop'
-        },
-        {
-          id: 6,
-          name: 'Red Apples',
-          price: 120,
-          farmer: 'Almas',
-          image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=200&fit=crop'
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch('http://localhost:5001/api/products');
+        if (response.ok) {
+          const data = await response.json();
+          setProducts(data);
         }
-      ];
-      setProducts([...defaultProducts, ...storedProducts]);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+      }
     };
 
-    loadProducts();
-    
-    const handleStorageChange = () => {
-      loadProducts();
-    };
-    
-    window.addEventListener('storage', handleStorageChange);
-    window.addEventListener('productsUpdated', handleStorageChange);
-    
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('productsUpdated', handleStorageChange);
-    };
+    fetchProducts();
   }, []);
 
   const [quantities, setQuantities] = useState({});
